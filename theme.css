@@ -1,0 +1,342 @@
+/*
+ * Catppuccin TUI · Mocha for Firebird / LastWave Desktop 2.6.0+
+ * Color roles adapted from catppuccin/spotify-tui (MIT; see LICENSE).
+ * Loaded and removed by the native theme manager. No script or remote assets.
+ * Preserve geometry used by virtual lists, dialogs, and native window controls.
+ */
+
+:root {
+  color-scheme: dark;
+
+  --ctp-crust: #11111b;
+  --ctp-mantle: #181825;
+  --ctp-base: #1e1e2e;
+  --ctp-surface0: #313244;
+  --ctp-surface1: #45475a;
+  --ctp-surface2: #585b70;
+  --ctp-overlay0: #6c7086;
+  --ctp-subtext0: #a6adc8;
+  --ctp-subtext1: #bac2de;
+  --ctp-text: #cdd6f4;
+  --ctp-lavender: #b4befe;
+  --ctp-mauve: #cba6f7;
+  --ctp-pink: #f5c2e7;
+  --ctp-teal: #94e2d5;
+  --ctp-green: #a6e3a1;
+  --ctp-yellow: #f9e2af;
+  --ctp-red: #f38ba8;
+
+  --lw-bg: var(--ctp-base);
+  --lw-bg-deep: var(--ctp-crust);
+  --lw-bg-base: var(--ctp-base);
+  --lw-surface: var(--ctp-mantle);
+  --lw-surface-raised: var(--ctp-base);
+  --lw-bg-elevated: var(--ctp-base);
+  --lw-surface-overlay: var(--ctp-surface0);
+  --lw-panel-translucent: var(--ctp-mantle);
+  --lw-dock-translucent: var(--ctp-mantle);
+  --lw-rail-translucent: var(--ctp-mantle);
+
+  --lw-outline: var(--ctp-overlay0);
+  --lw-outline-soft: var(--ctp-surface1);
+  --lw-divider: var(--ctp-surface0);
+  --lw-text-primary: var(--ctp-text);
+  --lw-text-secondary: var(--ctp-subtext1);
+  --lw-text-tertiary: var(--ctp-subtext0);
+  --lw-accent: var(--ctp-mauve);
+  --lw-accent-ink: var(--ctp-mauve);
+  --lw-on-accent: var(--ctp-crust);
+  --lw-accent-subtle: rgb(203 166 247 / 12%);
+  --lw-focus-ring: var(--ctp-lavender);
+  --lw-wash-hover: rgb(180 190 254 / 8%);
+  --lw-wash-pressed: rgb(180 190 254 / 14%);
+  --lw-success: var(--ctp-green);
+  --lw-warn: var(--ctp-yellow);
+  --lw-danger: var(--ctp-red);
+
+  --lw-font-family: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --lw-font-display: var(--lw-font-family);
+  --lw-radius-menu: 2px;
+  --radius-lw-tiny: 2px;
+  --radius-lw-controls: 2px;
+  --radius-lw-artwork: 2px;
+  --radius-lw-menu: 2px;
+  --radius-lw-floating: 2px;
+  --radius-lw-hero: 2px;
+
+  --lw-shadow-lift: none;
+  --lw-shadow-artwork: none;
+  --lw-shadow-panel: none;
+  --lw-shadow-flyout: 0 8px 24px rgb(17 17 27 / 30%);
+  --lw-shadow-modal: 0 16px 48px rgb(17 17 27 / 45%);
+  --lw-shadow-transport: none;
+  --lw-acrylic-tint: var(--ctp-base);
+  --lw-acrylic-edge: var(--ctp-overlay0);
+  --lw-acrylic-sheen: none;
+  --lw-acrylic-filter: none;
+  --lw-scrollbar-thumb: var(--ctp-surface2);
+  --lw-scrollbar-track: transparent;
+}
+
+/* Scope overrides above component CSS without relying on Svelte hash classes. */
+:root[data-plugin-theme="true"] body {
+  background: var(--ctp-base);
+  font-family: var(--lw-font-family);
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-plugin-theme="true"] ::selection {
+  color: var(--ctp-crust);
+  background: var(--ctp-lavender);
+}
+
+/* Flat terminal surfaces. Keep the app's flex sizing and window drag regions. */
+:root[data-plugin-theme="true"] :is([data-lw="ambient-stage"], [data-lw="glass-stage"]) {
+  display: none;
+}
+
+:root[data-plugin-theme="true"] [data-lw="title-bar"] {
+  background: var(--ctp-mantle);
+  border-bottom: 1px solid var(--ctp-surface1);
+}
+
+:root[data-plugin-theme="true"] [data-lw="sidebar"] {
+  background: var(--ctp-mantle);
+  border-right-color: var(--ctp-overlay0);
+}
+
+:root[data-plugin-theme="true"] [data-lw="main-stage"] {
+  background: var(--ctp-base);
+  box-shadow: inset 0 0 0 1px var(--ctp-surface1);
+}
+
+:root[data-plugin-theme="true"] [data-lw="sidebar-item"] {
+  border-radius: 2px;
+}
+
+:root[data-plugin-theme="true"] [data-lw="sidebar-item"][data-active="true"] {
+  color: var(--ctp-lavender);
+  background: var(--lw-wash-pressed);
+  box-shadow: inset 0 0 0 1px var(--ctp-lavender);
+}
+
+:root[data-plugin-theme="true"] [data-lw="sidebar-item"]::before {
+  border-radius: 0;
+  background: var(--ctp-lavender);
+}
+
+:root[data-plugin-theme="true"] [data-lw="sidebar-item"]:hover {
+  color: var(--ctp-pink);
+}
+
+/* Shared controls: font inheritance must not replace the app's icon fonts. */
+:root[data-plugin-theme="true"] :is(button, input, textarea, select) {
+  font-family: var(--lw-font-family);
+}
+
+:root[data-plugin-theme="true"] :is(.lw-text-field, .lw-btn-label:not(.rounded-full), .lw-select-trigger, .bar-btn) {
+  border-radius: 2px;
+}
+
+:root[data-plugin-theme="true"] [data-lw="title-search"] {
+  background: var(--ctp-base);
+  border-color: var(--ctp-overlay0);
+}
+
+:root[data-plugin-theme="true"] :is(input, textarea)::placeholder {
+  color: var(--ctp-subtext0);
+  opacity: 1;
+}
+
+:root[data-plugin-theme="true"] :is(button, a, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--ctp-lavender);
+  outline-offset: -2px;
+}
+
+:root[data-plugin-theme="true"] :is(h1, h2, h3) {
+  font-family: var(--lw-font-display);
+  letter-spacing: -0.025em;
+}
+
+/* Existing library rows retain their measured height and artwork footprint. */
+:root[data-plugin-theme="true"] [data-lw="track-row"] {
+  border-radius: 0;
+  border-bottom: 1px solid var(--ctp-surface0);
+}
+
+:root[data-plugin-theme="true"] [data-lw="track-table"] > .uppercase {
+  color: var(--ctp-lavender);
+  border-bottom-color: var(--ctp-overlay0);
+}
+
+:root[data-plugin-theme="true"] [data-lw="track-row"][data-active="true"] {
+  background: var(--lw-accent-subtle);
+  box-shadow: inset 2px 0 var(--ctp-mauve);
+}
+
+:root[data-plugin-theme="true"] [data-lw="track-row"][data-selected="true"] {
+  background: var(--lw-wash-pressed);
+  box-shadow: inset 0 0 0 1px var(--ctp-lavender);
+}
+
+:root[data-plugin-theme="true"] [data-lw="track-row"]:hover {
+  background: var(--lw-wash-hover);
+}
+
+:root[data-plugin-theme="true"] :focus-visible [data-lw="track-row"][data-focused="true"],
+:root[data-plugin-theme="true"] [data-lw="track-row"][data-focused="true"]:focus-visible {
+  outline: 1px solid var(--ctp-lavender);
+  outline-offset: -1px;
+}
+
+:root[data-plugin-theme="true"] [data-lw="artwork"] {
+  /* Artwork uses inline radii; target this hook instead of every descendant. */
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+
+:root[data-plugin-theme="true"] [data-lw="hero-header"] {
+  border-bottom: 1px solid var(--ctp-surface1);
+  background: var(--ctp-base);
+}
+
+/* Keep native transport, pointer handling, and responsive dock breakpoints. */
+:root[data-plugin-theme="true"] [data-lw="player-bar"] {
+  background: var(--ctp-mantle);
+  border-top: 1px solid var(--ctp-overlay0);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+:root[data-plugin-theme="true"] [data-lw="player-bar"] .dock-backdrop {
+  background: var(--ctp-mantle);
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+:root[data-plugin-theme="true"] [data-lw="player-bar"] :is(.dock-cover, .dock-idle-art, .dock-play) {
+  border-radius: 2px;
+}
+
+:root[data-plugin-theme="true"] [data-lw="player-bar"] .dock-title {
+  color: var(--ctp-lavender);
+}
+
+:root[data-plugin-theme="true"] [data-lw="player-bar"] .dock-play {
+  background: var(--ctp-mauve);
+  color: var(--ctp-crust);
+}
+
+:root[data-plugin-theme="true"] [data-lw="player-bar"] .dock-glyph[aria-pressed="true"] {
+  color: var(--ctp-mauve);
+}
+
+:root[data-plugin-theme="true"] [data-lw="player-bar"] .dock-slider-track {
+  height: 4px;
+  border-radius: 0;
+  background: var(--ctp-surface0);
+}
+
+:root[data-plugin-theme="true"] [data-lw="player-bar"] .dock-slider-fill {
+  border-radius: 0;
+  background: var(--ctp-green);
+}
+
+:root[data-plugin-theme="true"] [data-lw="player-bar"] .dock-slider-thumb {
+  border-radius: 1px;
+  background: var(--ctp-green);
+}
+
+:root[data-plugin-theme="true"] [data-lw="player-seekbar"] .dock-time {
+  color: var(--ctp-green);
+}
+
+/* Settings, store, and side drawers use the same restrained panel vocabulary. */
+:root[data-plugin-theme="true"] .lw-settings-group {
+  background: var(--ctp-mantle);
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+:root[data-plugin-theme="true"] .lw-settings-group-head {
+  border-color: var(--ctp-surface1);
+  border-radius: 2px 2px 0 0;
+}
+
+:root[data-plugin-theme="true"] .lw-settings-group-body {
+  border-color: var(--ctp-surface1);
+  border-radius: 0 0 2px 2px;
+}
+
+:root[data-plugin-theme="true"] .lw-settings-group > .lw-settings-group-body:first-child {
+  border-radius: 2px;
+}
+
+:root[data-plugin-theme="true"] .lw-settings-group[data-spotlight="true"]::after {
+  border-radius: 2px;
+}
+
+:root[data-plugin-theme="true"] [data-lw="settings-page"] aside nav button {
+  border-radius: 2px;
+}
+
+:root[data-plugin-theme="true"] .lw-settings-group-head > :first-child {
+  color: var(--ctp-lavender);
+}
+
+:root[data-plugin-theme="true"] [data-lw="plugin-store-card"] {
+  background: var(--ctp-mantle);
+  border-color: var(--ctp-surface1);
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+:root[data-plugin-theme="true"] [data-lw="plugin-store-card"]:hover {
+  border-color: var(--ctp-pink);
+}
+
+:root[data-plugin-theme="true"] :is([data-lw="queue-panel"], [data-lw="equalizer-panel"]) {
+  background: var(--ctp-mantle);
+  border-left: 1px solid var(--ctp-overlay0);
+  box-shadow: none;
+}
+
+:root[data-plugin-theme="true"] [data-lw="lyrics-line"][data-active="true"] {
+  --lw-lyric-ink: var(--ctp-mauve);
+}
+
+/* Dialogs live outside app-shell. Do not alter flex, max-height, or scroll rules. */
+:root[data-plugin-theme="true"] dialog {
+  color: var(--ctp-text);
+  background: var(--ctp-base);
+  border: 1px solid var(--ctp-overlay0);
+  border-radius: 2px;
+  font-family: var(--lw-font-family);
+}
+
+:root[data-plugin-theme="true"] dialog::backdrop {
+  background: rgb(17 17 27 / 72%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+:root[data-plugin-theme="true"] .plugin-readme {
+  border-radius: 2px;
+  background: var(--ctp-mantle);
+}
+
+:root[data-plugin-theme="true"] .plugin-readme :is(a, h1, h2, h3) {
+  color: var(--ctp-lavender);
+}
+
+:root[data-plugin-theme="true"] .plugin-readme :is(code, pre) {
+  font-family: var(--lw-font-family);
+}
+
+:root[data-plugin-theme="true"] .lw-flyout-surface {
+  border-radius: 2px;
+}
+
+:root[data-plugin-theme="true"] .lw-menu-row {
+  border-radius: 1px;
+}
