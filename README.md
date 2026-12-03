@@ -47,7 +47,7 @@ Component checks used Firebird commit `158854d64e305e2d8ac5b99a4dbe1881bc8ff47a`
 
 ## Publishing
 
-Version **0.1.0** is available for local installation. It has not been published or submitted to `Clash-Projects/lastwave-plugins`. Before marketplace submission:
+Version **0.1.0** is available for local installation from [NONDEADER/lastwave-catppuccin-tui](https://github.com/NONDEADER/lastwave-catppuccin-tui). It has not been submitted to `Clash-Projects/lastwave-plugins`. Before marketplace submission:
 
 1. Set the intended maintainer name and GitHub handle in `manifest.json`; the current author is a project-level credit.
 2. Complete packaged-app playback, restart, and keyboard-focus checks on the intended platforms and capture final screenshots.
