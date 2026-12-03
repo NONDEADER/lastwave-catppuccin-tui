@@ -2,7 +2,7 @@
 
 A community theme for Firebird / LastWave Desktop, inspired by the Mocha flavor of [Catppuccin's Spotify TUI port](https://github.com/catppuccin/spotify-tui).
 
-Version **0.1.0** targets **LastWave Desktop 2.6.0**, plugin API **1**. It styles the existing interface: a dedicated split-pane terminal workspace is a possible later addition.
+Version **0.1.1** targets **LastWave Desktop 2.6.0**, plugin API **1**. It styles the existing interface: a dedicated split-pane terminal workspace is a possible later addition.
 
 ![Library component preview with fictional tracks](previews/library.png)
 
@@ -10,7 +10,7 @@ Version **0.1.0** targets **LastWave Desktop 2.6.0**, plugin API **1**. It style
 
 1. Open **Store → Plugins & Themes → Install Local** in Firebird / LastWave Desktop.
 2. Select **Choose File(s)** and select `manifest.json` and `theme.css` together. Check that the installer lists both files.
-3. Select **Install & Activate**. The installed theme appears as **Catppuccin TUI · Mocha**, version **0.1.0**.
+3. Select **Install & Activate**. The installed theme appears as **Catppuccin TUI · Mocha**, version **0.1.1**.
 
 To return to the built-in appearance, deactivate the theme. Reinstall the same two files after editing the CSS; the installer does not watch the source folder.
 
@@ -29,7 +29,7 @@ No compilation, JavaScript, remote fonts, images, or network requests are requir
 | Progress and success | Green `#a6e3a1` |
 | Hover accent | Pink `#f5c2e7` |
 
-Flat surfaces, thin outlines, nearly square corners, and monospace typography echo a terminal interface. Native playback controls, window controls, navigation, virtual list geometry, responsive behavior, and dialog scrolling remain in Firebird's components. The theme does not add terminal keybindings.
+Flat surfaces, thin outlines, square corners, and monospace typography echo a terminal interface. Version 0.1.1 squares panels, cards, tabs, buttons, badges, fields, menus, dialogs, tooltips, and switch tracks/thumbs. Circular avatars, artist portraits, spinners, and general slider knobs retain their shape; dock progress handles remain square. Native playback controls, window controls, navigation, virtual list geometry, responsive behavior, and dialog scrolling remain in Firebird's components. The theme does not add terminal keybindings.
 
 Most styling uses `--lw-*` tokens and verified `data-lw` hooks. A few existing component classes are needed for dock progress, settings groups, and menus; recheck those selectors when updating Firebird. Lyrics only change the active-line ink, preserving karaoke animation and layout. Snippets and palettes can override these colors; disable overlapping plugins when comparing the intended appearance.
 
@@ -37,9 +37,11 @@ Most styling uses `--lw-*` tokens and verified `data-lw` hooks. A few existing c
 
 Use an up-to-date Firebird checkout on a separate branch. See `scripts/README.md` for the component preview and native Linux WebKitGTK checks. Preview tracks are fictional test data rendered by Firebird's actual components; no account or audio playback is needed.
 
-The `previews/` images are 1280×800 component-preview captures with fictional tracks. They demonstrate the library and settings appearance; they are not screenshots of an active music session.
+The `previews/` images are 1280×800 component-preview captures with fictional tracks. They demonstrate the library, settings, and [storefront](previews/store.png) appearance; they are not screenshots of an active music session.
 
-Local installation was checked in the official Linux app from `LastWave-Desktop-Linux-x64`, using a temporary profile. Importing both files installed and activated the correct theme and version. The installed CSS matched the source, the enabled state was saved, and rendered text used JetBrains Mono and Mocha colors. Playback and activation after restarting the packaged app were not independently verified.
+Version 0.1.1 was checked in headless Chromium using Firebird's components. Library and settings checks confirmed active CSS, saved activation, and no horizontal overflow; library rows retained their 54px height. The refreshed screenshots show square controls and storefront surfaces. Packaged-app testing of this version remains pending.
+
+Local installation of version 0.1.0 was checked in the official Linux app from `LastWave-Desktop-Linux-x64`, using a temporary profile. Importing both files installed and activated the correct theme and version. The installed CSS matched the source, the enabled state was saved, and rendered text used JetBrains Mono and Mocha colors. Playback and activation after restarting the packaged app were not independently verified.
 
 Component checks used Firebird commit `158854d64e305e2d8ac5b99a4dbe1881bc8ff47a` and WebKitGTK **2.52.6** on Linux. Completed checks exercised activation/deactivation, settings, now-playing, dialog scrolling, 54px virtual rows, small viewports, and 125% scaling. The expanded ten-scenario runner is not fully passing: the latest run passed five scenarios before a GTK window-sizing timeout; earlier runs also had keyboard-focus synchronization failures. Automated results do not establish packaged-app keyboard-focus behavior. A separate browser check confirmed conflict detection for an overlapping color snippet and restoration of the built-in appearance when the theme was disabled.
 
@@ -47,7 +49,7 @@ Component checks used Firebird commit `158854d64e305e2d8ac5b99a4dbe1881bc8ff47a`
 
 ## Publishing
 
-Version **0.1.0** is available for local installation from [NONDEADER/lastwave-catppuccin-tui](https://github.com/NONDEADER/lastwave-catppuccin-tui). It has not been submitted to `Clash-Projects/lastwave-plugins`. Before marketplace submission:
+Version **0.1.1** is available for local installation from [NONDEADER/lastwave-catppuccin-tui](https://github.com/NONDEADER/lastwave-catppuccin-tui). It has not been submitted to `Clash-Projects/lastwave-plugins`. Before marketplace submission:
 
 1. Set the intended maintainer name and GitHub handle in `manifest.json`; the current author is a project-level credit.
 2. Complete packaged-app playback, restart, and keyboard-focus checks on the intended platforms and capture final screenshots.

@@ -10,7 +10,7 @@ FIREBIRD_ROOT=/path/to/firebird node scripts/preview.mjs
 
 Open `http://127.0.0.1:5191/__catppuccin`. Available query parameters:
 
-- `view=library` (default), `settings`, `now-playing`, `empty`, or `virtual`.
+- `view=library` (default), `settings`, `store`, `now-playing`, `empty`, or `virtual`.
 - `dialog=1&long=1` opens the real plugin detail dialog with a long README.
 - `zoom=1.25` exercises Firebird's UI scaling.
 - `collapsed=1` exercises the collapsed rail.

@@ -174,7 +174,7 @@ def title_changed(webview, _param):
             assert d['height'] <= d['viewport'] + 1, 'Dialog exceeds viewport'
             assert d['scrollHeight'] > d['clientHeight'] and d['scrollTop'] > 0, 'README cannot scroll'
             assert d['headerHeight'] >= 28 and d['headerMoved'] < 1, 'Dialog header moved or shrank'
-            assert d['radius'] == '2px', 'Dialog styling not applied'
+            assert d['radius'] == '0px', 'Square dialog styling not applied'
         print('PASS', scenario, json.dumps(result), flush=True)
         passed += 1
     except AssertionError as error:

@@ -56,13 +56,13 @@
 
   --lw-font-family: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
   --lw-font-display: var(--lw-font-family);
-  --lw-radius-menu: 2px;
-  --radius-lw-tiny: 2px;
-  --radius-lw-controls: 2px;
-  --radius-lw-artwork: 2px;
-  --radius-lw-menu: 2px;
-  --radius-lw-floating: 2px;
-  --radius-lw-hero: 2px;
+  --lw-radius-menu: 0px;
+  --radius-lw-tiny: 0px;
+  --radius-lw-controls: 0px;
+  --radius-lw-artwork: 0px;
+  --radius-lw-menu: 0px;
+  --radius-lw-floating: 0px;
+  --radius-lw-hero: 0px;
 
   --lw-shadow-lift: none;
   --lw-shadow-artwork: none;
@@ -111,7 +111,7 @@
 }
 
 :root[data-plugin-theme="true"] [data-lw="sidebar-item"] {
-  border-radius: 2px;
+  border-radius: 0;
 }
 
 :root[data-plugin-theme="true"] [data-lw="sidebar-item"][data-active="true"] {
@@ -134,8 +134,20 @@
   font-family: var(--lw-font-family);
 }
 
-:root[data-plugin-theme="true"] :is(.lw-text-field, .lw-btn-label:not(.rounded-full), .lw-select-trigger, .bar-btn) {
-  border-radius: 2px;
+/* Explicit controls and rounded utility surfaces; never reset every descendant.
+ * Keep circular avatars, artist artwork, spinners, and slider knobs intact.
+ * Chip buttons and padded badge spans intentionally lose their pill shape.
+ */
+:root[data-plugin-theme="true"] :is(
+  button, input:not([type="radio"]), textarea, select,
+  [role="button"], [role="tab"], [role="radiogroup"],
+  .lw-text-field, .lw-btn-label, .lw-select-trigger, .bar-btn,
+  .lw-switch-track, .lw-switch-knob, .lw-tooltip, .dock-seek-tooltip,
+  .plugin-type-badge, .now-cover, .now-empty-icon,
+  .rounded, [class*="rounded-"]:not(.rounded-full):not([data-lw="artwork"]),
+  span.rounded-full[class*="px-"]
+) {
+  border-radius: 0;
 }
 
 :root[data-plugin-theme="true"] [data-lw="title-search"] {
@@ -189,9 +201,9 @@
   outline-offset: -1px;
 }
 
-:root[data-plugin-theme="true"] [data-lw="artwork"] {
-  /* Artwork uses inline radii; target this hook instead of every descendant. */
-  border-radius: 2px !important;
+:root[data-plugin-theme="true"] [data-lw="artwork"]:not([style*="999px"]) {
+  /* Artwork uses inline radii; the host's circle option uses 999px. */
+  border-radius: 0 !important;
   box-shadow: none !important;
 }
 
@@ -215,7 +227,7 @@
 }
 
 :root[data-plugin-theme="true"] [data-lw="player-bar"] :is(.dock-cover, .dock-idle-art, .dock-play) {
-  border-radius: 2px;
+  border-radius: 0;
 }
 
 :root[data-plugin-theme="true"] [data-lw="player-bar"] .dock-title {
@@ -243,7 +255,7 @@
 }
 
 :root[data-plugin-theme="true"] [data-lw="player-bar"] .dock-slider-thumb {
-  border-radius: 1px;
+  border-radius: 0;
   background: var(--ctp-green);
 }
 
@@ -254,30 +266,30 @@
 /* Settings, store, and side drawers use the same restrained panel vocabulary. */
 :root[data-plugin-theme="true"] .lw-settings-group {
   background: var(--ctp-mantle);
-  border-radius: 2px;
+  border-radius: 0;
   box-shadow: none;
 }
 
 :root[data-plugin-theme="true"] .lw-settings-group-head {
   border-color: var(--ctp-surface1);
-  border-radius: 2px 2px 0 0;
+  border-radius: 0;
 }
 
 :root[data-plugin-theme="true"] .lw-settings-group-body {
   border-color: var(--ctp-surface1);
-  border-radius: 0 0 2px 2px;
+  border-radius: 0;
 }
 
 :root[data-plugin-theme="true"] .lw-settings-group > .lw-settings-group-body:first-child {
-  border-radius: 2px;
+  border-radius: 0;
 }
 
 :root[data-plugin-theme="true"] .lw-settings-group[data-spotlight="true"]::after {
-  border-radius: 2px;
+  border-radius: 0;
 }
 
 :root[data-plugin-theme="true"] [data-lw="settings-page"] aside nav button {
-  border-radius: 2px;
+  border-radius: 0;
 }
 
 :root[data-plugin-theme="true"] .lw-settings-group-head > :first-child {
@@ -287,7 +299,7 @@
 :root[data-plugin-theme="true"] [data-lw="plugin-store-card"] {
   background: var(--ctp-mantle);
   border-color: var(--ctp-surface1);
-  border-radius: 2px;
+  border-radius: 0;
   box-shadow: none;
 }
 
@@ -310,7 +322,7 @@
   color: var(--ctp-text);
   background: var(--ctp-base);
   border: 1px solid var(--ctp-overlay0);
-  border-radius: 2px;
+  border-radius: 0;
   font-family: var(--lw-font-family);
 }
 
@@ -321,7 +333,7 @@
 }
 
 :root[data-plugin-theme="true"] .plugin-readme {
-  border-radius: 2px;
+  border-radius: 0;
   background: var(--ctp-mantle);
 }
 
@@ -334,9 +346,9 @@
 }
 
 :root[data-plugin-theme="true"] .lw-flyout-surface {
-  border-radius: 2px;
+  border-radius: 0;
 }
 
 :root[data-plugin-theme="true"] .lw-menu-row {
-  border-radius: 1px;
+  border-radius: 0;
 }

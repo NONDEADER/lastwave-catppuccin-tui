@@ -2,7 +2,7 @@
   "id": "catppuccin-tui-mocha",
   "name": "Catppuccin TUI · Mocha",
   "type": "theme",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "apiVersion": 1,
   "minAppVersion": "2.6.0",
   "author": {
@@ -10,8 +10,8 @@
   },
   "description": "A terminal-inspired Mocha theme with monospace type, outlined panels, mauve playback accents, and lavender focus states.",
   "tags": ["catppuccin", "mocha", "dark", "terminal", "monospace", "minimal"],
-  "previews": ["previews/library.png", "previews/settings.png"],
+  "previews": ["previews/library.png", "previews/settings.png", "previews/store.png"],
   "swatch": ["#1e1e2e", "#181825", "#cba6f7"],
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-03",
   "entry": "theme.css"
 }

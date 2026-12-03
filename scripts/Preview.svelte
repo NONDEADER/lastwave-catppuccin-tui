@@ -76,7 +76,7 @@
       if (params.has('disabled')) pluginManager.activateTheme(null);
       for (const toast of [...featuresStore.toasts]) featuresStore.dismissToast(toast.id);
       syncThemeDocument();
-      router.navigate(view === 'settings' ? '/settings/general' : view === 'now-playing' ? '/now-playing' : '/liked');
+      router.navigate(view === 'settings' ? '/settings/general' : view === 'now-playing' ? '/now-playing' : view === 'store' ? '/store' : '/liked');
       const record = pluginManager.plugins.find(p => p.manifest.id === manifest.id);
       pluginManager.detailsCache = {
         [`${manifest.id}@${manifest.version}`]: {
