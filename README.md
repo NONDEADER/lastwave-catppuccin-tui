@@ -49,12 +49,12 @@ Component checks used Firebird commit `158854d64e305e2d8ac5b99a4dbe1881bc8ff47a`
 
 ## Publishing
 
-Version **0.1.2** is available for local installation from [NONDEADER/lastwave-catppuccin-tui](https://github.com/NONDEADER/lastwave-catppuccin-tui). It has not been submitted to `Clash-Projects/lastwave-plugins`. Before marketplace submission:
+Version **0.1.2** is available for local installation from [NONDEADER/lastwave-catppuccin-tui](https://github.com/NONDEADER/lastwave-catppuccin-tui). Marketplace listing requires a pull request to `Clash-Projects/lastwave-plugins`, following [Making plugins for LastWave](https://github.com/Clash-Projects/lastwave-plugins/blob/main/CREATING-PLUGINS.md#publishing-to-the-store):
 
-1. Set the intended maintainer name and GitHub handle in `manifest.json`; the current author is a project-level credit.
-2. Complete packaged-app playback, restart, and keyboard-focus checks on the intended platforms and capture final screenshots.
-3. Publish the repository and pin its release's full 40-character commit SHA in an external registry entry.
-4. Include 1–10 real previews. The registry's current validator enforces that count even though some older entries contain none.
+1. Keep the manifest and registry metadata aligned, including maintainer `NONDEADER`, version, and update date.
+2. Pin the published release's full 40-character commit SHA in an external registry entry. Future updates require a new registry PR with the new version, date, and SHA.
+3. Include up to 10 previews (this version includes three 16:10 component captures). The current registry also accepts an empty previews array and displays the color swatch instead.
+4. Report the validation performed and remaining limits. Packaged-app playback, restart, and keyboard-focus checks remain unverified by the automated checks; see above.
 
 No registry entry or upstream application changes are required for local installation.
 
