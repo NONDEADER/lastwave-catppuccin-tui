@@ -135,7 +135,7 @@
 }
 
 /* Explicit controls and rounded utility surfaces; never reset every descendant.
- * Keep circular avatars, artist artwork, spinners, and slider knobs intact.
+ * Keep artist artwork, spinners, and slider knobs intact.
  * Chip buttons and padded badge spans intentionally lose their pill shape.
  */
 :root[data-plugin-theme="true"] :is(
@@ -147,6 +147,11 @@
   .rounded, [class*="rounded-"]:not(.rounded-full):not([data-lw="artwork"]),
   span.rounded-full[class*="px-"]
 ) {
+  border-radius: 0;
+}
+
+/* The profile button's inner span clips photos, initials, and the fallback icon. */
+:root[data-plugin-theme="true"] [data-lw="title-bar"] button[aria-expanded] > span.rounded-full {
   border-radius: 0;
 }
 
